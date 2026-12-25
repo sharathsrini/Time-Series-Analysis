@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can you beat the lazy forecast?</title>
+<meta name="description" content="See two years of data, draw the next eight weeks, and find out whether you beat a copy of last year.">
+<meta name="theme-color" content="#0b0e13">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Can you beat the lazy forecast?">
+<meta property="og:description" content="Draw the next eight weeks with your finger. Then see if you beat a copy of last year.">
+<meta property="og:url" content="https://sharathsrini.github.io/forecast/">
+<meta property="og:image" content="https://sharathsrini.github.io/forecast/preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Two years of weekly data with eight hand-drawn weeks next to the truth, last year's copy and Holt-Winters.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Nunito+Sans:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="stage" aria-label="Chart">
+    <canvas id="chart" tabindex="0" role="application" aria-describedby="keys"
+      aria-label="Two years of weekly data. Draw the next eight weeks in the lit area on the right."></canvas>
+  </section>
+  <aside class="panel">
+    <h1>Can you beat the lazy forecast?</h1>
+    <p class="lead">Draw the next eight weeks. Then see if you beat a copy of last year.</p>
+
+    <div class="round">
+      <ol id="dots" aria-label="Rounds"></ol>
+      <h2 id="title"></h2>
+      <p id="about" class="quiet"></p>
+    </div>
+
+    <p id="line" class="line" role="status" aria-live="polite"></p>
+
+    <div class="buttons">
+      <button id="main" class="primary" type="button">Check my forecast</button>
+      <button id="clear" type="button">Clear</button>
+      <button id="peek" type="button" aria-pressed="false">Show last year</button>
+    </div>
+
+    <table id="errors">
+      <caption>Typical miss per week</caption>
+      <tbody>
+        <tr id="row-you"><th scope="row"><i class="key you"></i>You</th><td></td><td></td></tr>
+        <tr id="row-lazy"><th scope="row"><i class="key lazy"></i>Same as last year</th><td></td><td></td></tr>
+        <tr id="row-hw"><th scope="row"><i class="key hw"></i>Holt-Winters</th><td></td><td></td></tr>
+      </tbody>
+    </table>
+    <p id="total" class="total"></p>
+
+    <div class="buttons">
+      <button id="range" type="button" aria-pressed="true">90% range</button>
+      <button id="again" type="button">New game</button>
+    </div>
+
+    <p id="keys" class="quiet small">Keyboard: focus the chart, then <kbd>←</kbd> <kbd>→</kbd> pick a week, <kbd>↑</kbd> <kbd>↓</kbd> move it, <kbd>Enter</kbd> checks.</p>
+    <p class="quiet small">Holt-Winters is a 1960 method that tracks a level, a slope and a season. It sees the same two years as you.
+      <a href="https://github.com/sharathsrini/Time-Series-Analysis">Code, data and where it breaks</a></p>
+  </aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
