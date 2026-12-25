@@ -38,8 +38,8 @@ button.primary { flex-basis: 100%; background: var(--amber); border-color: var(-
 table { width: 100%; margin-top: 16px; border-collapse: collapse; }
 caption { text-align: left; color: var(--quiet); font-size: 13px; padding-bottom: 4px; }
 th, td { padding: 6px 0; border-top: 1px solid var(--edge); font-weight: 400; text-align: left; }
-td { font-family: var(--mono); font-size: 14px; text-align: right; color: var(--head); }
-td:last-child { width: 74px; color: var(--quiet); }
+td { font-family: var(--mono); font-size: 13px; white-space: nowrap; text-align: right; color: var(--head); }
+td:last-child { width: 58px; color: var(--quiet); }
 tr.best th, tr.best td { color: var(--green); }
 .key { display: inline-block; width: 18px; height: 0; margin-right: 9px; vertical-align: middle; border-top: 3px solid; }
 .key.you { border-color: var(--amber); } .key.hw { border-color: var(--blue); }
